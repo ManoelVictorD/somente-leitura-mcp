@@ -6,6 +6,6 @@ Para quem liga o agente a um banco operacional ou de séries temporais via MCP e
 
 Jobs-to-be-done (JTBD): Quando o agente consulta o banco pela ferramenta, quero escrita impossível por construção, para nenhum pedido virar gravação disfarçada de leitura.
 
-Métrica de sucesso: Consulta de leitura legítima responde com tetos declarados e veredito auditável.
+Métrica North Star: Consulta de leitura legítima responde com tetos declarados e veredito auditável, sem nenhum pedido de escrita passar disfarçado de leitura.
 
 Métrica de guarda: INTO, DDL e DML são sempre recusados em qualquer posição, sem escrita nem rede.
