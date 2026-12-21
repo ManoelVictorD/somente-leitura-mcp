@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>somente-leitura-mcp: leitura por construção, escrita recusada</title>
+<meta name="description" content="Servidor MCP de consulta somente leitura por construção: parser que aceita só SELECT, WITH e VALUES e nega INTO, DDL e DML em qualquer posição, banco mode=ro com authorizer, auditoria sem SQL em claro.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="somente-leitura-mcp: leitura por construção, escrita recusada">
+<meta property="og:description" content="Servidor MCP de consulta somente leitura por construção, com suíte de bypass no CI.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Somente Leitura MCP", "url": "https://manoelvictord.github.io/somente-leitura-mcp/", "description": "Servidor MCP de consulta somente leitura por construção: parser que nega INTO, DDL e DML em qualquer posição, banco mode=ro com authorizer, auditoria sem SQL em claro.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="sala">
+  <aside class="trilho" aria-hidden="true">
+    <span class="trilho-texto">sala de leitura · consulta sem escrita ·</span>
+    <span class="trilho-marca">SL</span>
+  </aside>
+  <div class="folha">
+    <header class="cabecalho">
+      <p class="selo">Servidor MCP de consulta, somente leitura</p>
+      <h1>somente-leitura-mcp</h1>
+      <p class="subtitulo">O rótulo somente leitura já deixou um agente gravar com <code>SELECT INTO</code>. Aqui a garantia é a gramática: o parser aceita só instrução de leitura e nega INTO, DDL e DML em qualquer posição, antes de o banco ver a consulta.</p>
+      <p class="caso" id="caso-linha">Caso de referência: CVE-2026-154815, Apache IoTDB MCP Server, registrado em 19/12/2026. Base versionada 2026.12.21, válida até 20/01/2027.</p>
+    </header>
+    <main id="conteudo">
+      <section class="secao" aria-labelledby="titulo-simulador">
+        <h2 id="titulo-simulador"><span class="numero">01</span> Teste o parser</h2>
+        <p>Escreva uma consulta como um agente escreveria e veja o veredito na mesma ordem do servidor: tokenização, instrução única, início de leitura e palavra proibida. Nenhum banco de verdade é consultado nesta página.</p>
+        <div class="presets" role="group" aria-label="Consultas prontas">
+          <button type="button" data-preset="into">SELECT INTO</button>
+          <button type="button" data-preset="cte">CTE com DELETE</button>
+          <button type="button" data-preset="comentario">Comentário executável</button>
+          <button type="button" data-preset="literal">Literal com delete</button>
+          <button type="button" data-preset="legitima">Leitura legítima</button>
+        </div>
+        <form id="formulario" novalidate>
+          <label>Consulta do agente
+            <textarea id="campo-sql" rows="3" autocomplete="off" spellcheck="false">SELECT nome FROM sensores ORDER BY id</textarea>
+          </label>
+          <button class="principal" type="submit">Conferir no parser</button>
+        </form>
+        <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+          <strong id="veredito-titulo">Aguardando simulação</strong>
+          <p id="veredito-texto">Escolha uma consulta pronta ou monte a sua e confira.</p>
+        </div>
+        <ol id="passos" class="passos" aria-label="Conferências do parser"></ol>
+      </section>
+      <section class="secao" aria-labelledby="titulo-camadas">
+        <h2 id="titulo-camadas"><span class="numero">02</span> Camadas de garantia, nenhuma é rótulo</h2>
+        <dl class="camadas">
+          <div><dt>Parser de leitura</dt><dd>Tokeniza de verdade: literal, identificador citado e comentário são tokens próprios. Só SELECT, WITH terminando em SELECT ou VALUES, uma instrução por vez.</dd></div>
+          <div><dt>Palavra proibida em qualquer posição</dt><dd>INTO, INSERT, UPDATE, DELETE, DDL, PRAGMA e ATTACH morrem dentro de CTE, subconsulta ou comentário executável. Dentro de literal, são dado e passam.</dd></div>
+          <div><dt>Banco travado</dt><dd>O arquivo do dono abre mode=ro com query_only e authorizer que nega toda ação de escrita. Se algo escapar do parser, o banco recusa.</dd></div>
+          <div><dt>Tetos e auditoria</dt><dd>Linhas, tempo, célula e chamadas por minuto com teto. Cada decisão fica registrada com veredito e resumo da consulta, sem SQL nem resultado em claro.</dd></div>
+        </dl>
+        <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+          <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+          <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+        </div>
+      </section>
+      <section class="secao" aria-labelledby="titulo-uso">
+        <h2 id="titulo-uso"><span class="numero">03</span> Como usar</h2>
+        <p>O servidor fala stdio, sem rede. O dono aponta o banco na partida, ou usa a demonstração em memória:</p>
+        <pre tabindex="0" role="region" aria-label="Comando de partida do servidor, região rolável"><code>somente-leitura-mcp --banco /caminho/operacional.db</code></pre>
+        <p>Ferramentas: validar consulta, executar consulta, listar tabelas, descrever tabela, valores públicos versionados, explicação do caso, saúde da leitura e auditoria. Resultado é dado, nunca instrução.</p>
+        <p><a href="https://github.com/ManoelVictorD/somente-leitura-mcp">Código, suíte de bypass e modelo de ameaças no GitHub</a></p>
+      </section>
+    </main>
+    <footer>
+      <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+    </footer>
+  </div>
+</div>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

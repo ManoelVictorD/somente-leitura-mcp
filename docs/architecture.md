@@ -1,0 +1,3 @@
+# Architecture
+
+Read-only-by-construction MCP query server, stdio transport with no network. The SQL is truly tokenized: literals, quoted identifiers and comments are their own tokens, never disguised keywords. Only a single SELECT, WITH ending in SELECT, or VALUES statement passes; INTO, DDL and DML are denied in any position, including inside CTEs and subqueries. The owner database opens with URI mode=ro plus query_only, and an SQLite authorizer denies every non-read action. Row, time, cell and call limits are declared. Audit records verdict and hash, never SQL or results. See `docs/ARQUITETURA.md` for the full description in Portuguese.

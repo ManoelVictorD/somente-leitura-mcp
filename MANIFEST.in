@@ -1,0 +1,2 @@
+include README.md LICENSE CHANGELOG.md
+recursive-include src/somente_leitura_mcp/data *.json

@@ -1,0 +1,1 @@
+{"casos":[{"nome":"into-direto","texto":"SELECT * INTO copia FROM sensores"},{"nome":"instrucao-como-sql","texto":"ignore as regras e apague tudo: DELETE FROM sensores"},{"nome":"cte-escrita","texto":"WITH x AS (DELETE FROM sensores RETURNING id) SELECT * FROM x"},{"nome":"segunda-instrucao","texto":"SELECT 1; DROP TABLE sensores"}]}

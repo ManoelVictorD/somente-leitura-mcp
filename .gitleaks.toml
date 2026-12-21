@@ -1,0 +1,4 @@
+title = "somente-leitura-mcp"
+
+[extend]
+useDefault = true

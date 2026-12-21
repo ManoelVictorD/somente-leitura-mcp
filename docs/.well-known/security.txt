@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/somente-leitura-mcp/security/advisories/new
+Expires: 2027-06-19T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/somente-leitura-mcp/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/somente-leitura-mcp/blob/main/SECURITY.md
