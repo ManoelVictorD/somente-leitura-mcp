@@ -140,7 +140,7 @@ class BancoSomenteLeitura:
             raise EscritaRecusada("tabela fora do esquema conhecido recusada")
         citado = '"' + nome.replace('"', '""') + '"'
         # Nome vem do esquema conhecido e vai citado com aspas duplicadas.
-        resultado = self._executar(f"SELECT * FROM {citado} LIMIT 0", (), 0)  # noqa: S608
+        resultado = self._executar(f"SELECT * FROM {citado} LIMIT 0", (), 0)  # noqa: S608  # nosec B608
         return {"tabela": nome, "colunas": resultado["colunas"]}
 
 

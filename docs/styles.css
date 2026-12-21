@@ -10,9 +10,9 @@
   --vermelho: #93321c;
   --vermelho-fundo: #f7e3d9;
   --linha: #d8cbb2;
-  --fonte-titulo: Georgia, "Times New Roman", serif;
-  --fonte-corpo: "Segoe UI", Verdana, sans-serif;
-  --fonte-codigo: "Cascadia Code", Consolas, monospace;
+  --fonte-titulo: "DejaVu Serif", Georgia, serif;
+  --fonte-corpo: "DejaVu Sans", "Segoe UI", sans-serif;
+  --fonte-codigo: "DejaVu Sans Mono", Consolas, monospace;
   --espaco-1: 0.5rem;
   --espaco-2: 1rem;
   --espaco-3: 1.75rem;

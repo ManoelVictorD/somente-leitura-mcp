@@ -2,7 +2,7 @@
  "secoes": ["trilho-lateral", "cabecalho-folha", "simulador-parser", "camadas-livro-caixa", "como-usar", "rodape"],
  "header_nav": "trilho-vertical-selo-circular",
  "cards": {"geometria": "folha-unica-sem-cartao", "raio": "3px", "sombra": "nenhuma", "colunas": 1},
- "tipografia": {"display": "Georgia", "corpo": "Segoe UI", "escala": "1.2"},
+ "tipografia": {"display": "DejaVu Serif", "corpo": "DejaVu Sans", "escala": "1.2"},
  "espacamento": {"ritmo": "28px", "container": "1060px"},
  "grafico": "nenhum-linhas-de-registro",
  "rolagem": "folha-pautada-secoes-numeradas",
