@@ -7,3 +7,36 @@ button, input, select { min-height: 44px; }
 .skip-link { position: absolute; left: -9999px; top: 0; padding: 0.6rem 1rem; background: #111827; color: #fff; z-index: 9999; }
 .skip-link:focus { left: 0; }
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Cores forcadas (ESP-16): permitido, bloqueado, falha e veredito do caso nao dependem so da cor do selo; permitido ganha borda cheia, bloqueado tracejada e falha borda forte com peso. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input[type="button"], input[type="submit"] {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link, .pular { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .folha, .caso, .sala, .secao { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .selo, .estado-dados, .veredito { border: 1px solid CanvasText;
+    font-weight: bold; }
+  .permitido, .ok { border: 1px solid CanvasText; font-weight: bold; }
+  .bloqueado { border: 1px dashed CanvasText; font-weight: bold; }
+  .falha { border: 2px solid Highlight; font-weight: bold;
+    text-decoration: underline; }
+  .aguardando { border: 1px dashed GrayText; }
+  .trilho { background: Canvas; border: 1px solid CanvasText; }
+  .trilho-marca { background: Highlight; border: 1px solid CanvasText; }
+  .presets button[aria-pressed="true"] { background: Highlight;
+    color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  th, td { border: 1px solid CanvasText; }
+}
