@@ -130,4 +130,4 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 
 ## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
 
-ESP-20 PASSA em 2026-12-23: runbook MCP generico identico ao do pasta-sem-fuga-mcp substituido por roteiro especifico do somente-leitura-mcp, preservando taxa de queima, observabilidade local e SLO p95 de 300 ms, e somando sintomas de escrita aceita e recusa indevida, comandos reais check_frescor.py, update_caso.py e verificar-atestacao.sh e a variavel SOMENTE_LEITURA_AUDITORIA. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
+ESP-20 PASSA em 2026-12-23: runbook MCP generico identico ao de outro repositorio substituido por roteiro especifico do somente-leitura-mcp, preservando taxa de queima, observabilidade local e SLO p95 de 300 ms, e somando sintomas de escrita aceita e recusa indevida, comandos reais check_frescor.py, update_caso.py e verificar-atestacao.sh e a variavel SOMENTE_LEITURA_AUDITORIA. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
