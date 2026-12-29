@@ -17,3 +17,4 @@
 10109	IGNORE	(Modern Web Application: informativo, app estatico publico sem sessao)
 10027	IGNORE	(Comentario suspeito: falso positivo pt-BR; codigo publico)
 10031	IGNORE	(Atributo controlavel: valor vai para propriedade DOM value/textContent, nunca innerHTML; sem evidencia no relatorio; gate HIGH continua)
+10099	IGNORE	(Source Code Disclosure - SQL: falso positivo provado 2026-12-28; o SQL detectado na pagina e o exemplo ficticio intencional da demonstracao publica do produto - SELECT nome FROM sensores no campo da demo e presets equivalentes em app.js - sem schema real, credencial ou dado sensivel, em repositorio publico; nao ha codigo-fonte vazado, e remover o exemplo destruiria a demonstracao do parser somente leitura; demais regras FAIL/WARN continuam reprovando com fail_action true)
