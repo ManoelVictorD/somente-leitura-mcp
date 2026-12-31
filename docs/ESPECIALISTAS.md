@@ -131,3 +131,37 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 ## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
 
 ESP-20 PASSA em 2026-12-23: runbook MCP generico identico ao de outro repositorio substituido por roteiro especifico do somente-leitura-mcp, preservando taxa de queima, observabilidade local e SLO p95 de 300 ms, e somando sintomas de escrita aceita e recusa indevida, comandos reais check_frescor.py, update_caso.py e verificar-atestacao.sh e a variavel SOMENTE_LEITURA_AUDITORIA. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
+
+## Gramática que só lê: vereditos de 31/12/2026
+
+Partida `532ba2b40a673fcc4ef701a011653066dab81d30`. O servidor cuja gramática aceita leitura e
+recusa escrita foi o alvo das sete práticas A200.
+
+ESP-08 Desktop, N/A. Busquei Electron e BrowserWindow: o processo
+é stdio local com página de demonstração, janela desktop nenhuma.
+
+ESP-09 IoT/embarcado, N/A. Firmware, ESP32 e MQTT ausentes; nem
+transporte de rede existe, só o processo do dono.
+
+ESP-10 Cloud/DevOps/SRE, PASSA. Para quem chama, o sintoma é
+veredito sem motivo ou ferramenta muda; por dentro, a auditoria
+guarda aceitação e recusa com motivo e o limite de chamadas segura
+a fila. Inventário em docs/SLO.md e prova ligando veredito e
+auditoria no mesmo fato.
+
+ESP-11 Segurança ofensiva, N/A. Conta, cadastro e recuperação não
+existem; nome de tabela é estrutura do banco do dono, não resposta
+sobre pessoa para estranho.
+
+ESP-12 Defensiva/AppSec, PASSA. Padrão PW.5.1 escrito para o
+Python do parser em docs/CODIFICACAO-SEGURA.md, cobrado pelo Ruff
+com família S e formato.
+
+ESP-13 Privacidade/LGPD, PASSA. Dono do banco como controlador e
+operador do servidor sob instrução registrada em
+docs/INSTRUCOES-CONTROLADOR.md, leitura sem cópia e auditoria sem
+consulta em claro, artigo 39 atendido.
+
+ESP-14 QA, PASSA. MC/DC de validar_consulta: instrução única,
+começo de leitura, palavra de escrita e leitura principal, cada
+recusa isolada em teste.
