@@ -165,3 +165,15 @@ consulta em claro, artigo 39 atendido.
 ESP-14 QA, PASSA. MC/DC de validar_consulta: instrução única,
 começo de leitura, palavra de escrita e leitura principal, cada
 recusa isolada em teste.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Demonstracao do parser sem imagem de conteudo; texto, controles e PNG apenas em baseline visual. Sem imagem para dimensionar apos a busca. |
+| ESP-16 titulo da pagina | PASSA | Titulo unico descreve leitura por construcao e escrita recusada; testar consulta nao troca de vista e nenhuma consulta digitada entra no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Arquivo ilegivel do check-links justificado no lugar; recusas do parser ja voltavam como veredito nomeado e auditado. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com banco somente leitura, trilha de auditoria e PYTHONPATH, sem valor real; .gitignore passou a proteger .env. |
+| ESP-19 dependency review | PASSA | Job conferido no ci.yml: pull_request apenas, fail-on-severity high, action por SHA completo. |
+| ESP-20 alerta acionavel | PASSA | Criterio de chamado sobre escrita aceita ou leitura legitima recusada no docs/SLO.md. |
+| ESP-21 esquema de modelo | N/A | Parser e cerca de leitura por regra deterministica; busca sem treino, inferencia, embedding ou biblioteca de modelo no produto. |

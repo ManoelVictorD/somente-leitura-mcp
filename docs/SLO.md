@@ -27,3 +27,7 @@ legítima recusada em série. Detalhe interno sem sintoma, como
 recusa isolada de escrita, fica em auditoria, sem chamado. Prova
 executável: `tests/test_esp_2026_12_31.py` liga veredito e
 auditoria do mesmo fato.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+O chamado exige quebra da promessa central: escrita aceita onde devia recusar ou leitura legitima recusada em serie para o agente, acao possivel agora (fechar o servidor, trocar o banco configurado ou corrigir o parser) e impacto visivel em quem consulta. Recusa correta de escrita e consulta malformada isolada ficam na auditoria, sem acordar ninguem.
